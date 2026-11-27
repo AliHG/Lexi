@@ -43,6 +43,7 @@ class MainActivity : Activity() {
         list.setOnItemClickListener { _, _, pos, _ ->
             val r = adapter.getItem(pos) as? Row.Entry ?: return@setOnItemClickListener
             when (val p = r.payload) {
+                "folder" -> folderOptions()
                 "favorites", "history" -> startActivity(Intent(this, SavedActivity::class.java).putExtra(SavedActivity.EXTRA_MODE, p as String))
                 is Book -> when (p.kind) {
                     BookKind.BOOK -> Nav.openBook(this, p)
@@ -104,7 +105,7 @@ class MainActivity : Activity() {
                         "No Lexi folder found.\n\nChoose the folder that holds your Lexi .db files " +
                             "(for example calc.db, interact.db, 261_pedip_f.db).",
                         "Choose folder"
-                    ) { Storage.pickFolder(this) }
+                    ) { folderOptions() }
                 } else {
                     showBooks()
                 }
@@ -120,7 +121,9 @@ class MainActivity : Activity() {
         rows.add(Row.Header("Saved"))
         rows.add(Row.Entry("Favorites", "${prefs.favorites().size} saved", "favorites"))
         rows.add(Row.Entry("History", "Recently viewed", "history"))
-        rows.add(Row.Header("Library · " + (Library.folder?.name ?: "")))
+        rows.add(Row.Header("Folder"))
+        rows.add(Row.Entry(Library.folder?.name ?: "Not set", (Library.folder?.path ?: "") + "\nTap to change folder", "folder"))
+        rows.add(Row.Header("Library"))
         for (b in Library.books) {
             val size = Formatter.formatShortFileSize(this, b.file.length())
             val sub = when (b.kind) {
@@ -133,6 +136,43 @@ class MainActivity : Activity() {
         }
         if (Library.books.isEmpty()) rows.add(Row.Entry("No .db files in this folder", null, null, dimmed = true))
         adapter.setRows(rows)
+    }
+
+    private fun folderOptions() {
+        AlertDialog.Builder(this)
+            .setTitle("Lexi folder")
+            .setItems(arrayOf("Pick folder", "Type folder path")) { _, which ->
+                if (which == 0) Storage.pickFolder(this) else typeFolder()
+            }
+            .show()
+    }
+
+    private fun typeFolder() {
+        val input = EditText(this)
+        input.setSingleLine()
+        input.setText(Library.folder?.path ?: (Storage.root.path + "/"))
+        input.setSelection(input.text.length)
+        AlertDialog.Builder(this)
+            .setTitle("Folder path")
+            .setMessage("The folder that holds your .db files, for example\n" + Storage.root.path + "/Lexi db")
+            .setView(input)
+            .setPositiveButton("Use folder") { _, _ -> useFolder(File(input.text.toString().trim())) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun useFolder(dir: File) {
+        if (!Storage.hasDbFiles(dir)) {
+            AlertDialog.Builder(this)
+                .setTitle("No .db files found")
+                .setMessage(dir.path + "\n\nThis folder has no .db files, or the app can't read it.")
+                .setPositiveButton("Try again") { _, _ -> folderOptions() }
+                .setNegativeButton("Cancel", null)
+                .show()
+            return
+        }
+        prefs.folder = dir.path
+        refresh(true)
     }
 
     private fun bookOptions(book: Book) {
@@ -194,7 +234,7 @@ class MainActivity : Activity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menu.add(0, 1, 0, "Search").setIcon(android.R.drawable.ic_menu_search)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
-        menu.add(0, 2, 1, "Choose folder")
+        menu.add(0, 2, 1, "Change folder")
         menu.add(0, 3, 2, "Refresh")
         menu.add(0, 4, 3, "About")
         return true
@@ -203,7 +243,7 @@ class MainActivity : Activity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             1 -> startActivity(Intent(this, SearchActivity::class.java))
-            2 -> Storage.pickFolder(this)
+            2 -> folderOptions()
             3 -> refresh(true)
             4 -> AlertDialog.Builder(this)
                 .setTitle("Lexi Viewer")
@@ -225,12 +265,12 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != Storage.REQ_FOLDER || resultCode != RESULT_OK) return
         val dir: File? = data?.data?.let { Storage.treeUriToFile(it) }
-        if (dir == null || !Storage.hasDbFiles(dir)) {
-            Toast.makeText(this, "No .db files found in that folder", Toast.LENGTH_LONG).show()
+        if (dir == null) {
+            Toast.makeText(this, "Could not use that folder. Try typing its path.", Toast.LENGTH_LONG).show()
+            typeFolder()
             return
         }
-        prefs.folder = dir.path
-        refresh(true)
+        useFolder(dir)
     }
 
     @Deprecated("Deprecated in Java")

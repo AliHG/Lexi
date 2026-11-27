@@ -5,7 +5,8 @@ LexOffline app, which only shipped 32-bit ARM code and no longer runs on current
 
 - Runs on Android 5.0 and newer, on 32-bit and 64-bit phones (no native code).
 - Reads the `.db` files directly from a folder on internal storage. It looks in `/sdcard/lexi`,
-  then searches storage for a folder of Lexi databases. You can also pick the folder from the menu.
+  then searches storage for a folder of Lexi databases. Tap the **Folder** row in the library to
+  pick a different folder or type its path.
 - Library of books, then the A–Z index for each book with a filter box and fast scroll, plus search
   across all books (brand names and other index terms included).
 - Pages are built from the HTML stored in the databases, with collapsible sections,
