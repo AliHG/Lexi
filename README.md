@@ -29,14 +29,41 @@ text file to Downloads that describes the layout, so support can be added.
 Every build is signed with the same key (`app/lexiviewer.keystore`), so a new build installs over
 the old one and keeps your favorites and history.
 
-## Build
+## Build on your PC
 
-GitHub Actions builds the APK on every push (`.github/workflows/build.yml`). To build locally you
-need JDK 17 and the Android SDK:
+### Easiest: Android Studio (Windows, Mac or Linux)
+
+1. Install **Android Studio** from developer.android.com/studio and open it once, so it downloads
+   the Android SDK.
+2. Get the code. Either install Git and run
+   `git clone -b ccr-5e03517a-aafmjh https://github.com/AliHG/Lexi.git`, or on GitHub switch to the
+   `ccr-5e03517a-aafmjh` branch and choose **Code → Download ZIP**, then unzip it.
+3. In Android Studio choose **File → Open** and select the `Lexi` folder. Wait for "Gradle sync"
+   to finish (the first time it downloads a few hundred MB).
+4. Choose **Build → Generate App Bundles or APKs → Generate APKs** (in older versions,
+   **Build → Build Bundle(s) / APK(s) → Build APK(s)**).
+5. Click **locate** in the message that appears. The APK is at
+   `app/build/outputs/apk/debug/app-debug.apk`.
+6. Copy the APK to your phone and open it to install, or with the phone plugged in (USB debugging
+   on), press the green **Run** button.
+
+### Command line
+
+Needs JDK 17 and the Android SDK (`ANDROID_HOME` set, or a `local.properties` file containing
+`sdk.dir=C:\\Users\\<you>\\AppData\\Local\\Android\\Sdk`).
 
 ```
-./gradlew assembleRelease
+gradlew.bat assembleRelease      (Windows)
+./gradlew assembleRelease        (Mac / Linux)
 ```
+
+The APK is at `app/build/outputs/apk/release/app-release.apk`. Debug and release builds use the
+same signing key, so either one installs over the other.
+
+### GitHub
+
+GitHub Actions also builds the APK on every push (`.github/workflows/build.yml`) and publishes it
+under **Releases → Latest build**.
 
 The content of the database files belongs to Wolters Kluwer and its licensors. This viewer is for
 personal use with files you are licensed to use.
