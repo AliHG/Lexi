@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Material 3 search bar: full pill on surface-container-high. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/md_surface_container_high" />
+    <solid android:color="?attr/appSurfaceContainerHigh" />
     <corners android:radius="28dp" />
 </shape>

@@ -62,8 +62,7 @@ class DocActivity : BaseActivity() {
         findInput = findViewById(R.id.find_input)
         findCount = findViewById(R.id.find_count)
 
-        @Suppress("DEPRECATION")
-        web.setBackgroundColor(resources.getColor(R.color.md_surface)) // no white flash in dark mode
+        web.setBackgroundColor(themeColor(R.attr.appSurface)) // no white flash in dark mode
         web.settings.javaScriptEnabled = true
         web.settings.textZoom = prefs.textZoom
         web.settings.builtInZoomControls = true
@@ -110,7 +109,11 @@ class DocActivity : BaseActivity() {
                 }
                 title = p.title
                 actionBar?.subtitle = Library.displayName(this, book)
-                val html = if (isDark) p.html.replaceFirst("<html>", "<html class=\"dark\">") else p.html
+                val html = when {
+                    isBlack -> p.html.replaceFirst("<html>", "<html class=\"dark black\">")
+                    isDark -> p.html.replaceFirst("<html>", "<html class=\"dark\">")
+                    else -> p.html
+                }
                 web.loadDataWithBaseURL(BASE_URL, html, "text/html", "utf-8", null)
                 prefs.addHistory(saved())
                 invalidateOptionsMenu()

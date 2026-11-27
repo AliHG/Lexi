@@ -12,8 +12,9 @@ LexOffline app, which only shipped 32-bit ARM code and no longer runs on current
 - Pages are built from the HTML stored in the databases, with collapsible sections,
   "jump to section", find in page, text size, favorites and history.
 - Lexi-Calc calculators run inside the page using their own scripts.
-- Material 3 design with light and dark themes. It follows the phone's dark mode setting, or
-  choose **Theme** in the library menu to force light or dark.
+- Material 3 design with light, dark and pure black (AMOLED) themes. It follows the phone's dark
+  mode setting, or choose **Theme** in the library menu: System default, Light, Dark,
+  Black (AMOLED), or System with black when dark.
 
 ## Supported files
 

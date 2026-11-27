@@ -36,6 +36,14 @@ html.dark {
   color-scheme: dark;
 }
 
+/* Black (AMOLED) theme: dark colours on pure black. */
+html.dark.black {
+  --surface: #000000;
+  --surface-container: #101114;
+  --surface-container-high: #1b1c20;
+  --field: #101114;
+}
+
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

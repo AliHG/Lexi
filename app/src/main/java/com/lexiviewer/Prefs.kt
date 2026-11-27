@@ -25,7 +25,7 @@ class Prefs(context: Context) {
             sp.edit().putString("folder", v).apply()
         }
 
-    /** 0 = follow system, 1 = light, 2 = dark (see BaseActivity). */
+    /** Theme mode, one of BaseActivity.THEME_*. */
     var theme: Int
         get() = sp.getInt("theme", 0)
         set(v) {

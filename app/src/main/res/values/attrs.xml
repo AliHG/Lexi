@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background colours as theme attributes, so the Black (AMOLED) theme can replace them. -->
+    <attr name="appSurface" format="color" />
+    <attr name="appSurfaceContainer" format="color" />
+    <attr name="appSurfaceContainerHigh" format="color" />
+</resources>

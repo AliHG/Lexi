@@ -17,4 +17,8 @@
     <!-- Status bar before Android 6, which can't show dark status bar icons. -->
     <color name="status_bar_legacy">#44474E</color>
     <color name="brand">#0059B2</color>
+    <!-- Black (AMOLED) theme backgrounds. -->
+    <color name="black_surface">#000000</color>
+    <color name="black_surface_container">#101114</color>
+    <color name="black_surface_container_high">#1B1C20</color>
 </resources>

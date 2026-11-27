@@ -8,7 +8,7 @@
         android:id="@+id/find_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/md_surface_container"
+        android:background="?attr/appSurfaceContainer"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="4dp"

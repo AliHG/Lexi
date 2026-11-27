@@ -247,7 +247,7 @@ class MainActivity : BaseActivity() {
             3 -> refresh(true)
             5 -> AlertDialog.Builder(this)
                 .setTitle("Theme")
-                .setSingleChoiceItems(arrayOf("System default", "Light", "Dark"), prefs.theme) { d, which ->
+                .setSingleChoiceItems(BaseActivity.THEME_NAMES, prefs.theme) { d, which ->
                     d.dismiss()
                     if (which != prefs.theme) {
                         prefs.theme = which

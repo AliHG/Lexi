@@ -34,7 +34,7 @@
             android:layout_height="match_parent"
             android:divider="@color/md_outline_variant"
             android:dividerHeight="1px"
-            android:background="@color/md_surface"
+            android:background="?attr/appSurface"
             android:scrollbarStyle="outsideOverlay" />
 
         <TextView
