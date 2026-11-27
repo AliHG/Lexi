@@ -46,6 +46,7 @@ class MainActivity : Activity() {
                 "favorites", "history" -> startActivity(Intent(this, SavedActivity::class.java).putExtra(SavedActivity.EXTRA_MODE, p as String))
                 is Book -> when (p.kind) {
                     BookKind.BOOK -> Nav.openBook(this, p)
+                    BookKind.INTERACT -> Nav.openInteract(this, p)
                     BookKind.UNSUPPORTED -> unsupportedDialog(p)
                     BookKind.ERROR -> Toast.makeText(this, "${p.fileName} could not be opened", Toast.LENGTH_LONG).show()
                 }
@@ -124,6 +125,7 @@ class MainActivity : Activity() {
             val size = Formatter.formatShortFileSize(this, b.file.length())
             val sub = when (b.kind) {
                 BookKind.BOOK -> "${b.fileName} · $size"
+                BookKind.INTERACT -> "${b.fileName} · interaction checker"
                 BookKind.UNSUPPORTED -> "${b.fileName} · not supported yet"
                 BookKind.ERROR -> "${b.fileName} · could not be opened"
             }

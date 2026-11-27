@@ -36,6 +36,9 @@
             android:windowSoftInputMode="stateVisible|adjustResize" />
         <activity android:name=".SavedActivity" />
         <activity
+            android:name=".InteractActivity"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
             android:name=".DocActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="stateHidden|adjustResize" />

@@ -71,7 +71,7 @@ class SearchActivity : Activity() {
             val rows = ArrayList<Row>()
             for (book in Library.books) {
                 if (gen != generation) return@execute
-                if (!book.supported) continue
+                if (!book.isBook) continue
                 val found = try {
                     Library.db(book).search(q, 40)
                 } catch (e: Exception) {

@@ -15,7 +15,9 @@ LexOffline app, which only shipped 32-bit ARM code and no longer runs on current
 ## Supported files
 
 Books that use the standard Lexi book layout (`document`, `field`, `viewfield`, `indexitem` tables)
-open directly, for example `calc.db` and `261_pedip_f.db`. Files with a different layout show as
+open directly, for example `calc.db` and `261_pedip_f.db`. `interact.db` opens as an interaction
+checker: add drugs (generic or brand) to see every interaction between them with its risk rating
+(A, B, C, D, X), or add one drug to see all of its interactions. Files with a different layout show as
 "not supported yet". Long-press one and choose **Create structure report**. This writes a small
 text file to Downloads that describes the layout, so support can be added.
 

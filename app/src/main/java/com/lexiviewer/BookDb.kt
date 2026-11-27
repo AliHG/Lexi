@@ -124,6 +124,11 @@ class BookDb(val book: Book, private val db: SQLiteDatabase) {
         return null
     }
 
+    fun documentIdForGlobal(globalId: Long): Long? =
+        db.rawQuery("SELECT id FROM document WHERE globalid = ? LIMIT 1", args(globalId)).use { c ->
+            if (c.moveToFirst()) c.getLong(0) else null
+        }
+
     // ---------------------------------------------------------------- page assembly
 
     private var bookCss: String? = null

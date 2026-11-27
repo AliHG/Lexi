@@ -11,6 +11,10 @@ object Nav {
         activity.startActivity(Intent(activity, BookActivity::class.java).putExtra(BookActivity.EXTRA_BOOK, book.file.path))
     }
 
+    fun openInteract(activity: Activity, book: Book) {
+        activity.startActivity(Intent(activity, InteractActivity::class.java).putExtra(InteractActivity.EXTRA_BOOK, book.file.path))
+    }
+
     fun openDoc(activity: Activity, book: Book, docId: Long) {
         activity.startActivity(
             Intent(activity, DocActivity::class.java)

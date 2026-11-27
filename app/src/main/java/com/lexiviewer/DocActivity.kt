@@ -93,7 +93,8 @@ class DocActivity : Activity() {
         progress.visibility = View.VISIBLE
         Bg.exec.execute {
             val p = try {
-                Library.db(book).buildPage(docId)
+                if (book.kind == BookKind.INTERACT) Library.interact(book).buildPage(docId)
+                else Library.db(book).buildPage(docId)
             } catch (e: Exception) {
                 null
             }
@@ -131,6 +132,17 @@ class DocActivity : Activity() {
             "about", "javascript" -> return false
         }
         if (url.startsWith(BASE_URL) && uri.fragment != null) return false
+        if (url.startsWith("lexi-global:")) {
+            val gid = url.removePrefix("lexi-global:").toLongOrNull() ?: return true
+            Bg.exec.execute {
+                val target = Library.findByGlobalId(gid, book)
+                runOnUiThread {
+                    if (target != null) Nav.openDoc(this, target.first, target.second)
+                    else Toast.makeText(this, "No monograph for this drug in your books", Toast.LENGTH_SHORT).show()
+                }
+            }
+            return true
+        }
         // Links to other documents: look the number up as a document id or global id.
         val numbers = Regex("\\d{3,}").findAll(url).map { it.value.toLongOrNull() }.filterNotNull().toList()
         Bg.exec.execute {

@@ -11,11 +11,12 @@ object Bg {
     val exec = Executors.newFixedThreadPool(2)
 }
 
-enum class BookKind { BOOK, UNSUPPORTED, ERROR }
+enum class BookKind { BOOK, INTERACT, UNSUPPORTED, ERROR }
 
 class Book(val file: File, val kind: BookKind) {
     val fileName: String get() = file.name
-    val supported: Boolean get() = kind == BookKind.BOOK
+    val supported: Boolean get() = kind == BookKind.BOOK || kind == BookKind.INTERACT
+    val isBook: Boolean get() = kind == BookKind.BOOK
 }
 
 /** Best-guess titles for the Lexicomp offline databases. Every book can be renamed in the app. */
@@ -66,6 +67,8 @@ object Library {
         private set
 
     private val open = HashMap<String, BookDb>()
+    private val openInteract = HashMap<String, InteractDb>()
+    private val interactTables = setOf("monograph", "item", "category", "category_generic_xref", "generic")
 
     private val requiredTables = setOf(
         "document", "field", "chapter", "viewfield", "indexitem", "indextype", "indexitem_document"
@@ -82,7 +85,11 @@ object Library {
             db.rawQuery("SELECT lower(name) FROM sqlite_master WHERE type IN ('table','view')", null).use { c ->
                 while (c.moveToNext()) tables.add(c.getString(0))
             }
-            if (tables.containsAll(requiredTables)) BookKind.BOOK else BookKind.UNSUPPORTED
+            when {
+                tables.containsAll(requiredTables) -> BookKind.BOOK
+                tables.containsAll(interactTables) -> BookKind.INTERACT
+                else -> BookKind.UNSUPPORTED
+            }
         } finally {
             db.close()
         }
@@ -115,15 +122,31 @@ object Library {
     fun bookByName(fileName: String): Book? = books.firstOrNull { it.fileName == fileName }
 
     fun bookForPath(path: String): Book =
-        books.firstOrNull { it.file.path == path } ?: Book(File(path), BookKind.BOOK)
+        books.firstOrNull { it.file.path == path } ?: File(path).let { Book(it, detect(it)) }
 
     @Synchronized
     fun db(book: Book): BookDb =
         open.getOrPut(book.file.path) { BookDb(book, openDb(book.file)) }
 
+    @Synchronized
+    fun interact(book: Book): InteractDb =
+        openInteract.getOrPut(book.file.path) { InteractDb(book, openDb(book.file)) }
+
+    /** The first book that has a document with this global id (shared across Lexi products). */
+    fun findByGlobalId(globalId: Long, prefer: Book?): Pair<Book, Long>? {
+        val order = listOfNotNull(prefer?.takeIf { it.isBook }) + books.filter { it.isBook && it.file != prefer?.file }
+        for (b in order) {
+            try {
+                db(b).documentIdForGlobal(globalId)?.let { return b to it }
+            } catch (_: Exception) {
+            }
+        }
+        return null
+    }
+
     /** Finds a document by id or global id, preferring [prefer]. Used for links between documents. */
     fun findDocument(number: Long, prefer: Book?): Pair<Book, Long>? {
-        val order = listOfNotNull(prefer) + books.filter { it.supported && it.file != prefer?.file }
+        val order = listOfNotNull(prefer?.takeIf { it.isBook }) + books.filter { it.isBook && it.file != prefer?.file }
         for (b in order) {
             try {
                 db(b).documentIdFor(number)?.let { return b to it }

@@ -10,7 +10,14 @@ import android.widget.TextView
 
 sealed class Row {
     class Header(val title: String) : Row()
-    class Entry(val title: String, val sub: String?, val payload: Any?, val dimmed: Boolean = false) : Row()
+    class Entry(
+        val title: String,
+        val sub: String?,
+        val payload: Any?,
+        val dimmed: Boolean = false,
+        val badge: String? = null,
+        val badgeColor: Int = 0,
+    ) : Row()
 }
 
 /** A list with letter/book headers. Implements SectionIndexer for the A–Z fast-scroll thumb. */
@@ -58,6 +65,14 @@ class RowAdapter(context: Context) : BaseAdapter(), SectionIndexer {
                 val v = convertView ?: inflater.inflate(R.layout.row_entry, parent, false)
                 val title = v.findViewById<TextView>(R.id.title)
                 val sub = v.findViewById<TextView>(R.id.sub)
+                val badge = v.findViewById<TextView>(R.id.badge)
+                if (r.badge == null) {
+                    badge.visibility = View.GONE
+                } else {
+                    badge.visibility = View.VISIBLE
+                    badge.text = r.badge
+                    badge.background.mutate().setTint(r.badgeColor)
+                }
                 title.text = r.title
                 title.alpha = if (r.dimmed) 0.5f else 1f
                 if (r.sub.isNullOrEmpty()) {

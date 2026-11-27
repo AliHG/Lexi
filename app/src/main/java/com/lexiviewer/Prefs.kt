@@ -88,4 +88,34 @@ class Prefs(context: Context) {
     fun removeHistory(doc: SavedDoc) = save("history", load("history").filterNot { it.same(doc) })
 
     fun clearHistory() = save("history", emptyList())
+
+    /** The interaction checker's drug list, kept between visits like the old app. */
+    var interactDrugs: List<InteractDb.Drug>
+        get() {
+            val arr = try {
+                JSONArray(sp.getString("interactDrugs", "[]"))
+            } catch (e: Exception) {
+                JSONArray()
+            }
+            val out = ArrayList<InteractDb.Drug>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                out.add(
+                    InteractDb.Drug(
+                        o.optLong("g"), if (o.has("b")) o.optLong("b") else null,
+                        o.optString("n"), o.optString("gn")
+                    )
+                )
+            }
+            return out
+        }
+        set(list) {
+            val arr = JSONArray()
+            list.forEach { d ->
+                val o = JSONObject().put("g", d.genericId).put("n", d.name).put("gn", d.generic)
+                if (d.brandId != null) o.put("b", d.brandId)
+                arr.put(o)
+            }
+            sp.edit().putString("interactDrugs", arr.toString()).apply()
+        }
 }
