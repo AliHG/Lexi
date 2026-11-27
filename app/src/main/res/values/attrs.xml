@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Background colours as theme attributes, so the Black (AMOLED) theme can replace them. -->
+    <!-- Every app colour is a theme attribute, so the Black (AMOLED) and wallpaper-colour
+         (Material You) overlays can replace them at runtime. Defaults are set in AppTheme.Base. -->
+    <attr name="appPrimary" format="color" />
+    <attr name="appOnPrimary" format="color" />
+    <attr name="appPrimaryContainer" format="color" />
+    <attr name="appOnPrimaryContainer" format="color" />
+    <attr name="appSecondaryContainer" format="color" />
+    <attr name="appOnSecondaryContainer" format="color" />
     <attr name="appSurface" format="color" />
     <attr name="appSurfaceContainer" format="color" />
     <attr name="appSurfaceContainerHigh" format="color" />
+    <attr name="appOnSurface" format="color" />
+    <attr name="appOnSurfaceVariant" format="color" />
+    <attr name="appOutline" format="color" />
+    <attr name="appOutlineVariant" format="color" />
 </resources>

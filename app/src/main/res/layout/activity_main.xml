@@ -21,7 +21,7 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:text="Search all books"
-        android:textColor="@color/md_on_surface_variant"
+        android:textColor="?attr/appOnSurfaceVariant"
         android:textSize="16sp" />
 
     <FrameLayout
@@ -33,7 +33,7 @@
             android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/md_outline_variant"
+            android:divider="?attr/appOutlineVariant"
             android:dividerHeight="1px"
             android:background="?attr/appSurface" />
 
@@ -52,7 +52,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textColor="@color/md_on_surface"
+                android:textColor="?attr/appOnSurface"
                 android:textSize="16sp" />
 
             <Button

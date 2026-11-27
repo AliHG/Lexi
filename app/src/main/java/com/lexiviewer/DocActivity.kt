@@ -114,7 +114,8 @@ class DocActivity : BaseActivity() {
                     isDark -> p.html.replaceFirst("<html>", "<html class=\"dark\">")
                     else -> p.html
                 }
-                web.loadDataWithBaseURL(BASE_URL, html, "text/html", "utf-8", null)
+                val themed = html.replaceFirst("</head>", "<style>" + pageColorsCss() + "</style></head>")
+                web.loadDataWithBaseURL(BASE_URL, themed, "text/html", "utf-8", null)
                 prefs.addHistory(saved())
                 invalidateOptionsMenu()
             }

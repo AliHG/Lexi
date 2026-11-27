@@ -150,6 +150,7 @@ table.calculator tr.output td:last-child { border-radius: 0 12px 12px 0; }
 }
 
 .calc input[type=radio] { accent-color: var(--primary); }
+.calculator .help, .calculator .help:hover { background-color: var(--primary) !important; color: var(--on-primary) !important; }
 .calc [bgcolor] { border-radius: 12px; }
 #calc_main > div { margin: 6px 0; }
 

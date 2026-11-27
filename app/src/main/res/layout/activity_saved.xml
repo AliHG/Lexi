@@ -13,7 +13,7 @@
             android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/md_outline_variant"
+            android:divider="?attr/appOutlineVariant"
             android:dividerHeight="1px"
             android:background="?attr/appSurface"
             android:scrollbarStyle="outsideOverlay" />
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="32dp"
-            android:textColor="@color/md_on_surface_variant"
+            android:textColor="?attr/appOnSurfaceVariant"
             android:textSize="16sp"
             android:visibility="gone" />
 

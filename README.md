@@ -15,6 +15,8 @@ LexOffline app, which only shipped 32-bit ARM code and no longer runs on current
 - Material 3 design with light, dark and pure black (AMOLED) themes. It follows the phone's dark
   mode setting, or choose **Theme** in the library menu: System default, Light, Dark,
   Black (AMOLED), or System with black when dark.
+- On Android 12 and newer, turn on **Wallpaper colors** in the library menu to use Material You
+  colours from your wallpaper. It works with every theme, including Black.
 
 ## Supported files
 

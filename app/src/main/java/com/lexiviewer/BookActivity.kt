@@ -1,5 +1,6 @@
 package com.lexiviewer
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -84,6 +85,12 @@ class BookActivity : BaseActivity() {
         types.forEachIndexed { i, t ->
             val tv = layoutInflater.inflate(R.layout.tab, tabs, false) as TextView
             tv.text = t.name
+            tv.setTextColor(
+                ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
+                    intArrayOf(themeColor(R.attr.appOnSecondaryContainer), themeColor(R.attr.appOnSurfaceVariant))
+                )
+            )
             tv.setOnClickListener { loadType(i) }
             tabs.addView(tv)
         }

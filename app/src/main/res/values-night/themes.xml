@@ -1,20 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme.Base" parent="android:Theme.Material">
+        <item name="appPrimary">@color/md_primary</item>
+        <item name="appOnPrimary">@color/md_on_primary</item>
+        <item name="appPrimaryContainer">@color/md_primary_container</item>
+        <item name="appOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="appSecondaryContainer">@color/md_secondary_container</item>
+        <item name="appOnSecondaryContainer">@color/md_on_secondary_container</item>
         <item name="appSurface">@color/md_surface</item>
         <item name="appSurfaceContainer">@color/md_surface_container</item>
         <item name="appSurfaceContainerHigh">@color/md_surface_container_high</item>
-        <item name="android:colorPrimary">@color/md_surface</item>
+        <item name="appOnSurface">@color/md_on_surface</item>
+        <item name="appOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="appOutline">@color/md_outline</item>
+        <item name="appOutlineVariant">@color/md_outline_variant</item>
+        <item name="android:colorPrimary">?attr/appSurface</item>
         <item name="android:colorPrimaryDark">@color/status_bar_legacy</item>
         <item name="android:statusBarColor">@color/status_bar_legacy</item>
-        <item name="android:colorAccent">@color/md_primary</item>
-        <item name="android:colorControlActivated">@color/md_primary</item>
+        <item name="android:colorAccent">?attr/appPrimary</item>
+        <item name="android:colorControlActivated">?attr/appPrimary</item>
         <item name="android:colorControlHighlight">#1F7F7F7F</item>
-        <item name="android:windowBackground">@color/md_surface</item>
-        <item name="android:colorBackground">@color/md_surface</item>
-        <item name="android:textColorPrimary">@color/md_on_surface</item>
-        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
-        <item name="android:textColorHint">@color/md_on_surface_variant</item>
+        <item name="android:windowBackground">?attr/appSurface</item>
+        <item name="android:colorBackground">?attr/appSurface</item>
+        <item name="android:textColorPrimary">?attr/appOnSurface</item>
+        <item name="android:textColorSecondary">?attr/appOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/appOnSurfaceVariant</item>
         <item name="android:actionBarStyle">@style/AppBar</item>
         <item name="android:actionBarTheme">@style/AppBarOverlay</item>
         <item name="android:actionBarPopupTheme">@style/AppBarPopup</item>
@@ -29,19 +39,19 @@
     </style>
 
     <style name="AppBarOverlay" parent="android:ThemeOverlay.Material.Dark.ActionBar">
-        <item name="android:colorControlNormal">@color/md_on_surface</item>
-        <item name="android:textColorPrimary">@color/md_on_surface</item>
+        <item name="android:colorControlNormal">?attr/appOnSurface</item>
+        <item name="android:textColorPrimary">?attr/appOnSurface</item>
     </style>
 
     <style name="AppBarPopup" parent="android:ThemeOverlay.Material.Dark">
         <item name="android:colorBackground">?attr/appSurfaceContainer</item>
-        <item name="android:textColorPrimary">@color/md_on_surface</item>
+        <item name="android:textColorPrimary">?attr/appOnSurface</item>
     </style>
 
     <style name="AppDialog" parent="android:Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">@color/md_primary</item>
+        <item name="android:colorAccent">?attr/appPrimary</item>
         <item name="android:windowBackground">@drawable/dialog_bg</item>
-        <item name="android:textColorPrimary">@color/md_on_surface</item>
-        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
+        <item name="android:textColorPrimary">?attr/appOnSurface</item>
+        <item name="android:textColorSecondary">?attr/appOnSurfaceVariant</item>
     </style>
 </resources>

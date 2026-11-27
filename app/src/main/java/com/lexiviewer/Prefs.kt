@@ -32,6 +32,13 @@ class Prefs(context: Context) {
             sp.edit().putInt("theme", v).commit()
         }
 
+    /** Material You: take the app colours from the wallpaper (Android 12+). */
+    var wallpaperColors: Boolean
+        get() = sp.getBoolean("wallpaperColors", false)
+        set(v) {
+            sp.edit().putBoolean("wallpaperColors", v).commit()
+        }
+
     var textZoom: Int
         get() = sp.getInt("textZoom", 100)
         set(v) {

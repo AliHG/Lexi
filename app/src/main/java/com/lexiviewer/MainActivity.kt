@@ -2,6 +2,7 @@ package com.lexiviewer
 
 import android.app.AlertDialog
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.text.format.Formatter
 import android.view.Menu
@@ -236,6 +237,9 @@ class MainActivity : BaseActivity() {
         menu.add(0, 2, 1, "Change folder")
         menu.add(0, 3, 2, "Refresh")
         menu.add(0, 5, 3, "Theme")
+        if (Build.VERSION.SDK_INT >= 31) {
+            menu.add(0, 6, 4, "Wallpaper colors").setCheckable(true).setChecked(prefs.wallpaperColors)
+        }
         menu.add(0, 4, 3, "About")
         return true
     }
@@ -245,6 +249,10 @@ class MainActivity : BaseActivity() {
             1 -> startActivity(Intent(this, SearchActivity::class.java))
             2 -> folderOptions()
             3 -> refresh(true)
+            6 -> {
+                prefs.wallpaperColors = !prefs.wallpaperColors
+                recreate()
+            }
             5 -> AlertDialog.Builder(this)
                 .setTitle("Theme")
                 .setSingleChoiceItems(BaseActivity.THEME_NAMES, prefs.theme) { d, which ->
