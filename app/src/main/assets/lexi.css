@@ -1,0 +1,79 @@
+/* Page style for Lexi Viewer documents. Book stylesheets (e.g. calc.db style.css) load after this. */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0 0 32px;
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #1e1e1e;
+  background: #fff;
+  word-wrap: break-word;
+}
+h1.doc-title {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 1.3em;
+  color: #003f7f;
+  background: #e4eaf2;
+  border-bottom: 1px solid #c9d6e6;
+}
+.sec { border-bottom: 1px solid #d5dde8; }
+.sech {
+  position: relative;
+  padding: 9px 14px 9px 32px;
+  font-weight: bold;
+  color: #fff;
+  background: #0059b2;
+  background: linear-gradient(#1a6dc2, #0059b2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
+}
+.sech:before {
+  content: "\25BE";
+  position: absolute;
+  left: 12px;
+  top: 8px;
+}
+.sec.closed .sech:before { content: "\25B8"; }
+.sec.closed .secb { display: none; }
+.secb { padding: 6px 14px 10px; overflow-x: auto; }
+.calc, .bare { padding: 10px 14px; overflow-x: auto; }
+.secb p, .bare p { margin: 6px 0; }
+.secb ul, .bare ul { margin: 6px 0; padding-left: 22px; }
+.secb li { margin: 2px 0; }
+a { color: #0059b2; }
+img { max-width: 100%; height: auto; }
+table { max-width: 100%; }
+.secb table { border-collapse: collapse; }
+table.statement td { padding: 2px 4px; vertical-align: top; }
+#nam { display: none; }
+.date { color: #555; }
+
+/* Calculators */
+table.calculator { border-collapse: collapse; width: 100%; }
+table.calculator td { padding: 6px 4px; vertical-align: middle; }
+table.calculator td.labels { font-weight: bold; }
+table.calculator tr.output td { background: #eef3f9; }
+table.calculator input[type=number], table.calculator input[type=text],
+table.calculator input:not([type]) {
+  width: 7em;
+  max-width: 100%;
+  padding: 6px;
+  font-size: 16px;
+  border: 1px solid #9aa8b8;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+table.calculator select { font-size: 15px; padding: 4px; max-width: 8em; }
+table.calculator input[type=submit], table.calculator input[type=button] {
+  margin: 4px 8px 4px 0;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background: #0059b2;
+  border: 0;
+  border-radius: 4px;
+}
+table.calculator input[type=button] { background: #6b7280; }
