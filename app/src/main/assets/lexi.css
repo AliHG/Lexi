@@ -1,88 +1,178 @@
-/* Page style for Lexi Viewer documents. Book stylesheets (e.g. calc.db style.css) load after this. */
+/*
+ * Page style for Lexi Viewer documents, Material 3 look. Book stylesheets (e.g. calc.db style.css)
+ * load after this file; the dark-mode rules use !important so they still win over them.
+ */
+:root {
+  --primary: #2b5ea7;
+  --on-primary: #ffffff;
+  --primary-container: #d6e3ff;
+  --on-primary-container: #001b3e;
+  --surface: #f9f9ff;
+  --surface-container: #ededf4;
+  --surface-container-high: #e7e8ee;
+  --on-surface: #191c20;
+  --on-surface-variant: #44474e;
+  --outline: #74777f;
+  --outline-variant: #c4c6d0;
+  --field: #ffffff;
+  --field-invalid: #ffdad6;
+  --link: #2b5ea7;
+}
+html.dark {
+  --primary: #a8c8ff;
+  --on-primary: #003061;
+  --primary-container: #0f4588;
+  --on-primary-container: #d6e3ff;
+  --surface: #111318;
+  --surface-container: #1d2024;
+  --surface-container-high: #282a2f;
+  --on-surface: #e2e2e9;
+  --on-surface-variant: #c4c6d0;
+  --outline: #8e9099;
+  --outline-variant: #44474e;
+  --field: #1d2024;
+  --field-invalid: #5c2b29;
+  --link: #a8c8ff;
+  color-scheme: dark;
+}
+
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   padding: 0 0 32px;
   font-family: sans-serif;
   font-size: 16px;
-  line-height: 1.45;
-  color: #1e1e1e;
-  background: #fff;
+  line-height: 1.5;
+  color: var(--on-surface);
+  background: var(--surface);
   word-wrap: break-word;
 }
 h1.doc-title {
   margin: 0;
-  padding: 12px 14px;
-  font-size: 1.3em;
-  color: #003f7f;
-  background: #e4eaf2;
-  border-bottom: 1px solid #c9d6e6;
+  padding: 16px 16px 12px;
+  font-size: 1.5em;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--on-surface);
 }
-.sec { border-bottom: 1px solid #d5dde8; }
+
+/* Sections: Material 3 cards with a tappable header. */
+.sec {
+  margin: 8px 12px 0;
+  border-radius: 16px;
+  background: var(--surface-container);
+  overflow: hidden;
+}
 .sech {
   position: relative;
-  padding: 9px 14px 9px 32px;
-  font-weight: bold;
-  color: #fff;
-  background: #0059b2;
-  background: linear-gradient(#1a6dc2, #0059b2);
+  padding: 14px 44px 14px 16px;
+  font-family: sans-serif-medium, sans-serif;
+  font-weight: 500;
+  color: var(--on-surface);
   cursor: pointer;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
+  -webkit-tap-highlight-color: rgba(127, 127, 127, 0.2);
 }
-.sech:before {
-  content: "\25BE";
+.sech:after {
+  content: "";
   position: absolute;
-  left: 12px;
-  top: 8px;
+  right: 20px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid var(--on-surface-variant);
+  border-bottom: 2px solid var(--on-surface-variant);
+  transform: rotate(45deg);
 }
-.sec.closed .sech:before { content: "\25B8"; }
+.sec.closed .sech:after { transform: rotate(-45deg); margin-top: -4px; }
 .sec.closed .secb { display: none; }
-.secb { padding: 6px 14px 10px; overflow-x: auto; }
-.calc, .bare { padding: 10px 14px; overflow-x: auto; }
+.secb { padding: 0 16px 14px; overflow-x: auto; }
+.calc, .bare { padding: 8px 16px; overflow-x: auto; }
 .secb p, .bare p { margin: 6px 0; }
 .secb ul, .bare ul { margin: 6px 0; padding-left: 22px; }
 .secb li { margin: 2px 0; }
-a { color: #0059b2; }
+a { color: var(--link); }
 img { max-width: 100%; height: auto; }
 table { max-width: 100%; }
 .secb table { border-collapse: collapse; }
 table.statement td { padding: 2px 4px; vertical-align: top; }
 #nam { display: none; }
-.date { color: #555; }
+.date { color: var(--on-surface-variant); }
 
 /* Calculators */
 table.calculator { border-collapse: collapse; width: 100%; }
 table.calculator td { padding: 6px 4px; vertical-align: middle; }
-table.calculator td.labels { font-weight: bold; }
-table.calculator tr.output td { background: #eef3f9; }
-table.calculator input[type=number], table.calculator input[type=text],
-table.calculator input:not([type]) {
+table.calculator td.labels { font-weight: 500; }
+table.calculator tr.output td { background: var(--primary-container); color: var(--on-primary-container); }
+table.calculator tr.output td:first-child { border-radius: 12px 0 0 12px; }
+table.calculator tr.output td:last-child { border-radius: 0 12px 12px 0; }
+.calc input[type=number], .calc input[type=text], .calc input:not([type]) {
   width: 7em;
   max-width: 100%;
-  padding: 6px;
+  padding: 8px 10px;
   font-size: 16px;
-  border: 1px solid #9aa8b8;
-  border-radius: 4px;
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
   box-sizing: border-box;
 }
-table.calculator select { font-size: 15px; padding: 4px; max-width: 8em; }
-table.calculator input[type=submit], table.calculator input[type=button] {
-  margin: 4px 8px 4px 0;
-  padding: 8px 18px;
+.calc select {
   font-size: 15px;
-  font-weight: bold;
-  color: #fff;
-  background: #0059b2;
-  border: 0;
-  border-radius: 4px;
+  padding: 6px;
+  max-width: 8em;
+  color: var(--on-surface);
+  background: var(--field);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
 }
-table.calculator input[type=button] { background: #6b7280; }
+.calc input[type=submit], .calc input[type=button], .calc input[type=reset] {
+  margin: 4px 8px 4px 0;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 0;
+  border-radius: 20px;
+}
+.calc input[type=button]:not([value=Calculate]), .calc input[type=reset] {
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--outline);
+}
+
+.calc input[type=radio] { accent-color: var(--primary); }
+.calc [bgcolor] { border-radius: 12px; }
+#calc_main > div { margin: 6px 0; }
 
 /* Interaction monographs */
 .risk { font-size: 1.05em; display: flex; align-items: center; }
 .riskbadge {
-  display: inline-block; min-width: 1.6em; margin-right: 10px; padding: 4px 6px;
-  color: #fff; font-weight: bold; font-size: 1.3em; text-align: center; border-radius: 6px;
+  display: inline-block; min-width: 1.6em; margin-right: 12px; padding: 4px 8px;
+  color: #fff; font-weight: bold; font-size: 1.3em; text-align: center; border-radius: 8px;
 }
 table.facts td { padding: 3px 12px 3px 0; vertical-align: top; }
-table.facts td:first-child { font-weight: bold; color: #003f7f; }
+table.facts td:first-child { font-weight: 500; color: var(--primary); }
+
+/* Dark mode: neutralise light colours hard-coded in book content and book stylesheets. */
+html.dark input, html.dark textarea { background: var(--field) !important; color: var(--on-surface) !important; }
+html.dark input.invalid { background: var(--field-invalid) !important; }
+html.dark input[type=submit] { background: var(--primary) !important; color: var(--on-primary) !important; }
+html.dark input[type=button], html.dark input[type=reset] { background: transparent !important; color: var(--primary) !important; }
+html.dark input[type=button][value=Calculate] { background: var(--primary) !important; color: var(--on-primary) !important; }
+html.dark [bgcolor] { background: var(--surface-container-high) !important; color: var(--on-surface) !important; }
+html.dark table, html.dark tr, html.dark td, html.dark th { border-color: var(--outline-variant) !important; }
+html.dark .titrationRate, html.dark .concentrationTable, html.dark table.crashCartDrug,
+html.dark tr.crashCartDrugTable { background: transparent !important; }
+html.dark tr.crashCartDrugTableGray { background: var(--surface-container-high) !important; }
+html.dark th.crashCartDrugTable { background: var(--surface-container-high) !important; color: var(--on-surface) !important; }
+html.dark .titrationConcentration, html.dark .titrationHighlighted, html.dark .passed, html.dark .failed { color: #111 !important; }
+html.dark [style*="color:#000"], html.dark [style*="color: #000"], html.dark [style*="color:black"],
+html.dark font[color="#000000"], html.dark font[color="black"] { color: var(--on-surface) !important; }
+html.dark [style*="background-color:#FFF"], html.dark [style*="background-color: #FFF"],
+html.dark [style*="background-color:#fff"], html.dark [style*="background:#fff"],
+html.dark [style*="background-color:white"], html.dark [bgcolor="#FFFFFF"], html.dark [bgcolor="white"] {
+  background: transparent !important;
+}
+html.dark [style*="color:#FF0000"], html.dark [style*="color: #FF0000"], html.dark .note { color: #ffb4ab !important; }
+html.dark img { opacity: 0.92; }

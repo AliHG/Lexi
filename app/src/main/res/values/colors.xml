@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 tonal palette, light. Seed: Lexi blue #0059B2. Dark values are in values-night. -->
 <resources>
-    <color name="primary">#0059B2</color>
-    <color name="primary_dark">#003F7F</color>
-    <color name="accent">#B27000</color>
-    <color name="header_bg">#E4EAF2</color>
-    <color name="header_text">#003F7F</color>
-    <color name="divider">#D5DDE8</color>
-    <color name="text">#1E1E1E</color>
-    <color name="text_sub">#6B7280</color>
-    <color name="bg">#FFFFFF</color>
-    <color name="search_bg">#EEF2F7</color>
+    <color name="md_primary">#2B5EA7</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D6E3FF</color>
+    <color name="md_on_primary_container">#001B3E</color>
+    <color name="md_secondary_container">#DAE2F9</color>
+    <color name="md_on_secondary_container">#131C2B</color>
+    <color name="md_surface">#F9F9FF</color>
+    <color name="md_surface_container">#EDEDF4</color>
+    <color name="md_surface_container_high">#E7E8EE</color>
+    <color name="md_on_surface">#191C20</color>
+    <color name="md_on_surface_variant">#44474E</color>
+    <color name="md_outline">#74777F</color>
+    <color name="md_outline_variant">#C4C6D0</color>
+    <!-- Status bar before Android 6, which can't show dark status bar icons. -->
+    <color name="status_bar_legacy">#44474E</color>
+    <color name="brand">#0059B2</color>
 </resources>

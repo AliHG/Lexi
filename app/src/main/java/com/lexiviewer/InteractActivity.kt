@@ -1,6 +1,5 @@
 package com.lexiviewer
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.os.Bundle
 import android.os.Handler
@@ -20,7 +19,7 @@ import android.widget.TextView
  * Lexi-Interact: build a list of drugs and see every interaction between them, highest risk first.
  * With one drug in the list, shows all interactions listed for that drug.
  */
-class InteractActivity : Activity() {
+class InteractActivity : BaseActivity() {
     companion object {
         const val EXTRA_BOOK = "book"
     }

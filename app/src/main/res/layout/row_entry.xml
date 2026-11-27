@@ -32,7 +32,7 @@
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/text"
+            android:textColor="@color/md_on_surface"
             android:textSize="17sp" />
 
         <TextView
@@ -42,7 +42,7 @@
             android:layout_marginTop="2dp"
             android:maxLines="3"
             android:ellipsize="end"
-            android:textColor="@color/text_sub"
+            android:textColor="@color/md_on_surface_variant"
             android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

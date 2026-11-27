@@ -1,6 +1,5 @@
 package com.lexiviewer
 
-import android.app.Activity
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -14,7 +13,7 @@ import android.widget.TextView
 import java.util.Locale
 
 /** One book: its A–Z index (with tabs when the book has several indexes, e.g. Lexi-Calc "All" and "Category"). */
-class BookActivity : Activity() {
+class BookActivity : BaseActivity() {
     companion object {
         const val EXTRA_BOOK = "book"
     }

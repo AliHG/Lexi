@@ -1,6 +1,5 @@
 package com.lexiviewer
 
-import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -15,7 +14,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 
 /** Searches the index of every book at once, results grouped by book. */
-class SearchActivity : Activity() {
+class SearchActivity : BaseActivity() {
     private class Hit(val book: Book, val item: IndexItem)
 
     private lateinit var input: EditText

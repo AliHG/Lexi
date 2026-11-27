@@ -1,6 +1,5 @@
 package com.lexiviewer
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
@@ -17,7 +16,7 @@ import android.widget.Toast
 import java.io.File
 
 /** Library screen: all books in the Lexi folder, plus favorites, history and search. */
-class MainActivity : Activity() {
+class MainActivity : BaseActivity() {
     private lateinit var list: ListView
     private lateinit var messageBox: View
     private lateinit var message: TextView
@@ -232,10 +231,11 @@ class MainActivity : Activity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, 1, 0, "Search").setIcon(android.R.drawable.ic_menu_search)
+        menu.add(0, 1, 0, "Search").setIcon(R.drawable.ic_search)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         menu.add(0, 2, 1, "Change folder")
         menu.add(0, 3, 2, "Refresh")
+        menu.add(0, 5, 3, "Theme")
         menu.add(0, 4, 3, "About")
         return true
     }
@@ -245,6 +245,16 @@ class MainActivity : Activity() {
             1 -> startActivity(Intent(this, SearchActivity::class.java))
             2 -> folderOptions()
             3 -> refresh(true)
+            5 -> AlertDialog.Builder(this)
+                .setTitle("Theme")
+                .setSingleChoiceItems(arrayOf("System default", "Light", "Dark"), prefs.theme) { d, which ->
+                    d.dismiss()
+                    if (which != prefs.theme) {
+                        prefs.theme = which
+                        recreate()
+                    }
+                }
+                .show()
             4 -> AlertDialog.Builder(this)
                 .setTitle("Lexi Viewer")
                 .setMessage(

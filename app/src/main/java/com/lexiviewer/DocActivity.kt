@@ -1,7 +1,6 @@
 package com.lexiviewer
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
@@ -21,7 +20,7 @@ import android.widget.TextView
 import android.widget.Toast
 
 /** Shows one document (monograph, calculator ...) as a web page built from its HTML fields. */
-class DocActivity : Activity() {
+class DocActivity : BaseActivity() {
     companion object {
         const val EXTRA_BOOK = "book"
         const val EXTRA_DOC = "doc"
@@ -63,6 +62,8 @@ class DocActivity : Activity() {
         findInput = findViewById(R.id.find_input)
         findCount = findViewById(R.id.find_count)
 
+        @Suppress("DEPRECATION")
+        web.setBackgroundColor(resources.getColor(R.color.md_surface)) // no white flash in dark mode
         web.settings.javaScriptEnabled = true
         web.settings.textZoom = prefs.textZoom
         web.settings.builtInZoomControls = true
@@ -109,7 +110,8 @@ class DocActivity : Activity() {
                 }
                 title = p.title
                 actionBar?.subtitle = Library.displayName(this, book)
-                web.loadDataWithBaseURL(BASE_URL, p.html, "text/html", "utf-8", null)
+                val html = if (isDark) p.html.replaceFirst("<html>", "<html class=\"dark\">") else p.html
+                web.loadDataWithBaseURL(BASE_URL, html, "text/html", "utf-8", null)
                 prefs.addHistory(saved())
                 invalidateOptionsMenu()
             }
@@ -177,9 +179,9 @@ class DocActivity : Activity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val fav = page != null && prefs.isFavorite(saved())
         menu.add(0, M_FAV, 0, if (fav) "Remove favorite" else "Add to favorites")
-            .setIcon(if (fav) android.R.drawable.btn_star_big_on else android.R.drawable.btn_star_big_off)
+            .setIcon(if (fav) R.drawable.ic_star else R.drawable.ic_star_border)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
-        menu.add(0, M_SECTIONS, 1, "Sections").setIcon(android.R.drawable.ic_menu_sort_by_size)
+        menu.add(0, M_SECTIONS, 1, "Sections").setIcon(R.drawable.ic_toc)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         menu.add(0, M_FIND, 2, "Find in page")
         menu.add(0, M_EXPAND, 3, "Expand all")

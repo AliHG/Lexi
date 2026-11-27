@@ -1,6 +1,5 @@
 package com.lexiviewer
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.os.Bundle
 import android.view.Menu
@@ -10,7 +9,7 @@ import android.widget.ListView
 import android.widget.TextView
 
 /** Favorites or history list. Long-press an entry to remove it. */
-class SavedActivity : Activity() {
+class SavedActivity : BaseActivity() {
     companion object {
         const val EXTRA_MODE = "mode"
     }

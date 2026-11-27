@@ -8,7 +8,7 @@
         android:id="@+id/find_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/header_bg"
+        android:background="@color/md_surface_container"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="4dp"
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:paddingStart="6dp"
             android:paddingEnd="6dp"
-            android:textColor="@color/text_sub" />
+            android:textColor="@color/md_on_surface_variant" />
 
         <Button
             android:id="@+id/find_prev"
