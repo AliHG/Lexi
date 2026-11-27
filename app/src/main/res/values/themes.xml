@@ -59,7 +59,7 @@
 
     <!-- Pure black for AMOLED screens. An overlay applied on top of the dark theme (see BaseActivity),
          so it also works together with wallpaper colours. -->
-    <style name="Overlay.Black">
+    <style name="Overlay.Black" parent="">
         <item name="appSurface">@color/black_surface</item>
         <item name="appSurfaceContainer">@color/black_surface_container</item>
         <item name="appSurfaceContainerHigh">@color/black_surface_container_high</item>
@@ -92,5 +92,5 @@
     </style>
 
     <!-- Wallpaper colours (Material You); real values in values-v31 and values-night-v31. -->
-    <style name="Overlay.Dynamic" />
+    <style name="Overlay.Dynamic" parent="" />
 </resources>
